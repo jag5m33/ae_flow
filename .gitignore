@@ -3,3 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 *.pbix.bak
 ~$*
+venv_ae/
+.vscode/
+.venv_ae/
