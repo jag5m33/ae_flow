@@ -115,14 +115,26 @@ def add_percentages(df):
     df['pct_type1_attendances_within_4hrs'] = 1 - (df['over4_type1'] / att_type1)
     return df
 
-# test
-if __name__ == "__main__":
-    df = load_raw(raw_dir) # loading function
-    df = filter_trusts(df, trust_codes) # filtering function to get trusts
-    df = add_month(df) # converting period to month function
-    df = add_totals(df)
-    df = add_percentages(df)
-    check = df[df["Month"] == "2025-04-01"]
-    print(check[["Org Code", "pct_all_attendances_within_4hrs", "pct_type1_attendances_within_4hrs"]])
+# function that encapsulates all functions for cleaning:
+def clean_data(df):
+    '''
+    run every cleaning step in order and return the finalised cleaned table
+    '''
+    df = load_raw(raw_dir)            # 1. read all CSVs
+    df = filter_trusts(df, trust_codes)     # 2. keep the 5 trusts
+    df = add_month(df)                # 3. Period text -> Month date
+    df = add_totals(df)               # 4. totals
+    df = add_percentages(df)          # 5. % within 4 hours
+    return df
+
+# UNIT TESTING as i was developing the script 
+# if __name__ == "__main__":
+#     df = load_raw(raw_dir) # loading function
+#     df = filter_trusts(df, trust_codes) # filtering function to get trusts
+#     df = add_month(df) # converting period to month function
+#     df = add_totals(df)
+#     df = add_percentages(df)
+#     check = df[df["Month"] == "2025-04-01"]
+#     print(check[["Org Code", "pct_all_attendances_within_4hrs", "pct_type1_attendances_within_4hrs"]])
 
 
