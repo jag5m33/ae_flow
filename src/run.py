@@ -26,6 +26,7 @@ output_cols = {
     "Other emergency admissions": "em_adm_not_via_ae",
     "source_file": "source_file",
 }
+trust_codes = ['RHQ', 'RCU', 'RFF', 'RFR', 'RP5']
 
 
 def select_output(df):

@@ -1,0 +1,7 @@
+run_date,check,result,detail,results
+2026-12-07,No duplicate trust-months,PASS,0 duplicate rows,
+2026-12-07,No missing months,PASS,24 months; missing: [],
+2026-12-07,Every trust has every month,PASS,24 months; short: {},
+2026-12-07, Over 4 hours <= attendances,,"0 all-types rows, 0 type 1 rows break this rule",PASS
+2026-12-07,Same A&E types reported every month,FLAG,"RCU Other: 0 in 2025-08, 2026-08",
+2026-12-07,Revised source files,NOTE,"18 of 24 files are revised versions; originals aren't published, so before/after can't be compared",

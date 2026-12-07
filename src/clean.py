@@ -116,7 +116,7 @@ def add_percentages(df):
     return df
 
 # function that encapsulates all functions for cleaning:
-def clean_data(df):
+def clean_data(raw_dir, trust_codes):
     '''
     run every cleaning step in order and return the finalised cleaned table
     '''
