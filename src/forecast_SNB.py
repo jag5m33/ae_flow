@@ -11,3 +11,6 @@ SEASONAL NAIVE BASELINE - model 1 for prediction and forecasting
 
 '''
 
+import pandas as pd
+
+
