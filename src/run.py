@@ -61,6 +61,12 @@ def main():
     save_csv(select_output(df), clean_dir / "ae_tidy.csv")
     save_csv(checks, reports_dir / "data_quality_log.csv")
 
+'''
+MODELLING AND FORECASTING
+'''
+
+
+
 #run the whole pipeline 
 if __name__ == "__main__":
     main()
