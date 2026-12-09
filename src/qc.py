@@ -57,7 +57,7 @@ def check_missing_months(df):
 ## checking if each month comes up twice per trust (5 trusts = 10 records per month)
 def check_trust_months(df):
     '''
-    Every trust shoudl have every month twice
+    Every trust should have every month
     '''
     # how many different months exist in the data overall (should be 24) 
         # note: Month - holds the full date not just the month hence the 24 value per trust
@@ -81,8 +81,8 @@ def check_over4(df):
     bad_all = (df['over_4_hrs_total']>df['attendances_total']).sum() # for all attendances
     bad_t1 = (df["over4_type1"] > df["att_type1"]).sum() # for type 1 alone
 
-    return {'check': " Over 4 hours <= attendances",
-            'results': 'PASS' if bad_all + bad_t1 == 0 else 'FAIL',
+    return {'check': "Over 4 hours <= attendances",
+            'result': 'PASS' if bad_all + bad_t1 == 0 else 'FAIL',
             'detail': f"{bad_all} all-types rows, {bad_t1} type 1 rows break this rule"}
 
 

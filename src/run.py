@@ -1,12 +1,23 @@
 '''
-Run the whole pipeline in one command 
-Raw CSVs --> clean table + quality logs and checks 
+Run the whole pipeline in one command:  python src/run.py
+
+Raw CSVs --> clean table --> quality checks --> forecasts
+    1. clean     clean.py          raw NHS England CSVs -> 5 South Yorkshire trusts, totals and %
+    2. check     qc.py             data quality checks -> reports/data_quality_log.csv
+    3. save      this file         tidy table for Power BI -> data/clean/ae_tidy.csv
+    4. forecast  forecast_SNB.py   seasonal naive baseline  } both scored on the same last 3 months
+                 forecast_L2LR.py  ridge regression         } -> reports/forecast_scores.csv
 '''
 from datetime import date
+
+import pandas as pd
+
 from clean import clean_data, raw_dir, clean_dir, trust_codes, root
 from qc import run_checks
+from forecast_SNB import run_snb
+from forecast_L2LR import run_l2lr
 
-reports_dir = root/'reports'
+reports_dir = root / 'reports'
 
 output_cols = {
     "Month": "month",
@@ -26,7 +37,6 @@ output_cols = {
     "Other emergency admissions": "em_adm_not_via_ae",
     "source_file": "source_file",
 }
-trust_codes = ['RHQ', 'RCU', 'RFF', 'RFR', 'RP5']
 
 
 def select_output(df):
@@ -46,27 +56,41 @@ def save_csv(df, path):
     print(f"saved {len(df)} rows -> {path}")
 
 
+def score_forecasts():
+    '''
+    Run both models on the tidy table and return one row per model with its error.
+    '''
+    _, snb_mae = run_snb()
+    _, ridge_mae = run_l2lr()
+    return pd.DataFrame([
+        {"model": "Seasonal naive (same month last year)", "mae_pct_points": round(snb_mae, 2)},
+        {"model": "Ridge regression", "mae_pct_points": round(ridge_mae, 2)},
+    ])
+
+
 def main():
     '''
-    clean -> check -> save.
+    clean -> check -> save -> forecast.
     '''
+    run_date = date.today().isoformat()
+
     # 1. clean
     df = clean_data(raw_dir, trust_codes)
 
     # 2. check
     checks = run_checks(df)
-    checks.insert(0, "run_date", date.today().isoformat()) # record the timing of this run 
-    
-    # 3. save
+    checks.insert(0, "run_date", run_date)   # record the timing of this run
+
+    # 3. save (the forecasts in step 4 read this file)
     save_csv(select_output(df), clean_dir / "ae_tidy.csv")
     save_csv(checks, reports_dir / "data_quality_log.csv")
 
-'''
-MODELLING AND FORECASTING
-'''
+    # 4. forecast
+    scores = score_forecasts()
+    scores.insert(0, "run_date", run_date)
+    save_csv(scores, reports_dir / "forecast_scores.csv")
 
 
-
-#run the whole pipeline 
+# run the whole pipeline
 if __name__ == "__main__":
     main()

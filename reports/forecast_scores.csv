@@ -1,0 +1,3 @@
+run_date,model,mae_pct_points
+2026-12-09,Seasonal naive (same month last year),2.08
+2026-12-09,Ridge regression,2.45
